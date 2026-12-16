@@ -29,14 +29,22 @@ npm run dev
 
 With no settings, data is stored in an embedded database under `.data/` and uploads under `.data/uploads/`.
 
-## Host it
+## Hosting
 
-Set these environment variables, run `npm run db:push` once against the database, then deploy:
+Live at https://homebuild.designflow.app (hetz server, Coolify project "916 Flow (HomeBuild)").
+Coolify builds this repo's Dockerfile on every push to `main` (GitHub webhook) and
+checks `/version.json`. The database is a Postgres container in the same Coolify project;
+the app applies `drizzle/` migrations on start. Uploads live on a persistent volume at `/data/uploads`.
 
-- `DATABASE_URL`: a Postgres connection string (for example a Supabase project).
-- `BLOB_READ_WRITE_TOKEN`: Vercel Blob storage for photos, drawings and documents.
-- `APP_PASSWORD`: locks the whole site behind a password prompt. Always set this when hosting;
-  without it anyone with the address can see and change everything.
+Environment variables (set in Coolify):
+
+- `DATABASE_URL`: Postgres connection string.
+- `APP_PASSWORD`: locks the whole site behind a password prompt (stored in 1Password as
+  "HomeBuild site password - 916-flow on hetz Coolify (production)").
+- `UPLOAD_DIR`: where uploaded files are kept (`/data/uploads`).
+- Optional `BLOB_READ_WRITE_TOKEN`: store uploads in Vercel Blob instead.
+
+After changing a table in `lib/db/schema/`, run `npx drizzle-kit generate` and commit the new file in `drizzle/`.
 
 ## How the code is organised
 
