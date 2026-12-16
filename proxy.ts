@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LOCK_COOKIE, lockToken, timingSafeEqual } from "@/lib/site-lock";
+import { LOCK_COOKIE, lockToken, publicOrigin, timingSafeEqual } from "@/lib/site-lock";
 
 /**
  * Optional site lock. When APP_PASSWORD is set, browsers are sent to the
@@ -25,7 +25,7 @@ export async function proxy(req: NextRequest) {
 
   const accepts = req.headers.get("accept") ?? "";
   if (req.method === "GET" && accepts.includes("text/html")) {
-    const login = new URL("/login", req.nextUrl.origin);
+    const login = new URL("/login", publicOrigin(req.headers, req.nextUrl.origin));
     login.searchParams.set("next", req.nextUrl.pathname + req.nextUrl.search);
     return NextResponse.redirect(login);
   }
