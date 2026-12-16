@@ -4,7 +4,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 
 /** Where uploaded files live on this machine when no cloud storage is configured. */
-export const LOCAL_UPLOAD_ROOT = path.join(process.cwd(), process.env.UPLOAD_DIR ?? ".data/uploads");
+export const LOCAL_UPLOAD_ROOT = path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.UPLOAD_DIR ?? ".data/uploads");
 
 /**
  * Saves an uploaded file and returns the URL to show or download it.
