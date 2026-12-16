@@ -1,32 +1,35 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { LOCK_COOKIE, lockToken, timingSafeEqual } from "@/lib/site-lock";
 
 /**
- * Optional site lock. When APP_PASSWORD is set, every page asks for it
- * (browser sign-in box; any user name). Unset = open, for local use.
+ * Optional site lock. When APP_PASSWORD is set, browsers are sent to the
+ * /login form (which password managers can fill); scripts may still send
+ * the password as Basic auth. Unset = open, for local use.
  */
-export function proxy(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const password = process.env.APP_PASSWORD;
   if (!password) return NextResponse.next();
+
+  const cookie = req.cookies.get(LOCK_COOKIE)?.value;
+  if (cookie && timingSafeEqual(cookie, await lockToken(password))) return NextResponse.next();
+
   const header = req.headers.get("authorization") ?? "";
   if (header.startsWith("Basic ")) {
     try {
       const decoded = atob(header.slice(6));
-      const given = decoded.slice(decoded.indexOf(":") + 1);
-      if (given.length === password.length && timingSafeEqual(given, password)) return NextResponse.next();
+      if (timingSafeEqual(decoded.slice(decoded.indexOf(":") + 1), password)) return NextResponse.next();
     } catch {
-      // fall through to the challenge
+      // fall through
     }
   }
-  return new NextResponse("Sign-in required", {
-    status: 401,
-    headers: { "www-authenticate": 'Basic realm="HomeBuild", charset="UTF-8"' },
-  });
+
+  const accepts = req.headers.get("accept") ?? "";
+  if (req.method === "GET" && accepts.includes("text/html")) {
+    const login = new URL("/login", req.nextUrl.origin);
+    login.searchParams.set("next", req.nextUrl.pathname + req.nextUrl.search);
+    return NextResponse.redirect(login);
+  }
+  return new NextResponse("Sign-in required", { status: 401 });
 }
 
-function timingSafeEqual(a: string, b: string) {
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
-export const config = { matcher: "/((?!_next/static|_next/image|favicon.ico|version.json).*)" };
+export const config = { matcher: "/((?!_next/static|_next/image|favicon.ico|version.json|login).*)" };
