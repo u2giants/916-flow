@@ -5,3 +5,4 @@ export * from "./explore";
 export * from "./design";
 export * from "./money";
 export * from "./build";
+export * from "./design2";

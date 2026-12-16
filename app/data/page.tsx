@@ -146,7 +146,7 @@ export default async function DataBridgePage({ searchParams }: { searchParams: P
                         </details>
                       )}
                     </td>
-                    <td>{r.createdAt.toISOString().slice(0, 16).replace("T", " ")}</td>
+                    <td>{r.createdAt.toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" })}</td>
                   </tr>
                 ))}
               </tbody>
