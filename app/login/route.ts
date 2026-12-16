@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LOCK_COOKIE, lockToken, timingSafeEqual } from "@/lib/site-lock";
+import { LOCK_COOKIE, lockToken, publicOrigin, timingSafeEqual } from "@/lib/site-lock";
 
 /**
  * Sign-in page for the site lock. A real HTML form (user name + password
@@ -45,14 +45,14 @@ export async function POST(req: NextRequest) {
   const next = safePath(String(form.get("next") ?? "/"));
   const given = String(form.get("password") ?? "");
   const password = process.env.APP_PASSWORD;
-  const origin = req.nextUrl.origin;
+  const origin = publicOrigin(req.headers, req.nextUrl.origin);
   if (!password || !timingSafeEqual(given, password)) {
     return NextResponse.redirect(new URL(`/login?error=1&next=${encodeURIComponent(next)}`, origin), 303);
   }
   const res = NextResponse.redirect(new URL(next, origin), 303);
   res.cookies.set(LOCK_COOKIE, await lockToken(password), {
     httpOnly: true,
-    secure: req.nextUrl.protocol === "https:",
+    secure: origin.startsWith("https:"),
     sameSite: "lax",
     path: "/",
     maxAge: 60 * 60 * 24 * 90,
