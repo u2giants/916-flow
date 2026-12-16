@@ -1,0 +1,4 @@
+Room / Area,Item Code,Item Name,Category,Manufacturer,Product,Unit,Base Quantity,Waste %,Unit Cost,Budget Allowance,Lead Time Days,Selection Status,Pricing Status
+Kitchen,K-01,Base cabinets,Millwork,Sample Cabinet Co,Shaker base,LF,24,0,450,12000,56,Selected,Priced
+Primary Bath,B-01,Floor tile,Tile,Sample Tile Co,Hex marble 2in,SF,110,10,18,2500,21,Proposed,Quoted
+Primary Bath,B-02,Vanity faucet,Plumbing Fixture,,,EA,2,,,1200,14,Open,Unpriced

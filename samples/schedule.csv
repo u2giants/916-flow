@@ -1,0 +1,4 @@
+Task Code,Task Name,Task Type,Status,Room / Area,Start Date,Finish Date,Duration Days,Percent Complete,Critical,Responsible Party
+A100,Demolition,Activity,Not Started,,2027-02-01,2027-02-12,10,0,Yes,GC
+A200,Rough plumbing,Activity,Not Started,Primary Bath,2027-02-15,2027-02-26,10,0,No,Plumber
+M100,Owner tile decision,Milestone,Not Started,Primary Bath,2027-02-10,2027-02-10,0,0,Yes,Owner

@@ -1,0 +1,7 @@
+Room Code,Room Name,Level,Room Type,Area (sq ft),Sort Order
+CEL-01,Mechanical Room,Cellar,Mechanical,120,1
+FL1-01,Kitchen,First Floor,Kitchen,240,2
+FL1-02,Living Room,First Floor,Living,320,3
+FL2-01,Primary Bedroom,Second Floor,Bedroom,280,4
+FL2-02,Primary Bath,Second Floor,Bathroom,110,5
+EXT-01,Front Facade,Site / Exterior,Exterior,,6

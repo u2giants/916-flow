@@ -1,0 +1,5 @@
+Line #,Description,Budget Bucket,Cost Class,Pricing Status,Responsibility,Original Budget,Allowance,Contingency,Room / Area,Cost Code
+1,Demolition,Construction,Labor,Priced,GC,18000,,,,02 - Demolition
+2,Kitchen cabinets,Finishes,Material,Allowance,Owner,,35000,,Kitchen,06 - Millwork
+3,Primary bath tile,Finishes,Material,Unpriced,Owner,,,,FL2-02,09 - Tile
+4,HVAC system,Construction,Subcontract,Priced,GC,42000,,4000,,23 - HVAC
