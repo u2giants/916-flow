@@ -135,7 +135,7 @@ const TABLE = {
   schedule: schema.scheduleTasks,
 } as const;
 
-/** Natural key used to spot a repeated row that has no HomeBuild ID. */
+/** Natural key used to spot a repeated row that has no 916Flow ID. */
 function naturalKey(type: ImportType, r: Row): string {
   const k = (...xs: unknown[]) => xs.map(norm).join("|");
   switch (type) {
@@ -161,6 +161,9 @@ export async function runImport(opts: {
 
   // Headers are matched case-insensitively.
   const headerOf = new Map(spec.fields.map((f) => [norm(f.header), f]));
+  // Workbooks exported before the rename still say "HomeBuild ID".
+  const idField = spec.fields.find((f) => f.key === "homebuild_id");
+  if (idField) headerOf.set(norm("HomeBuild ID"), idField);
   const unknownHeaders = new Set<string>();
 
   let estimateId: string | undefined;
@@ -204,7 +207,7 @@ export async function runImport(opts: {
 
     if (homebuildId) {
       if (!byId.has(homebuildId)) {
-        res.errors.push(`Row ${line}: HomeBuild ID ${homebuildId} does not belong to this house`);
+        res.errors.push(`Row ${line}: 916Flow ID ${homebuildId} does not belong to this house`);
         res.skipped++; continue;
       }
       await db.update(table).set(rec).where(eq(table.id, homebuildId));
@@ -239,15 +242,15 @@ export async function buildWorkbook(type: ImportType, projectName: string, rows:
   for (const r of rows) ws.addRow(spec.fields.map((f) => r[f.key] ?? null));
   ws.columns.forEach((c) => { c.width = 18; });
   const ins = wb.addWorksheet("Instructions");
-  ins.addRow(["HomeBuild Spreadsheet Import Template"]).font = { bold: true, size: 14 };
+  ins.addRow(["916Flow Spreadsheet Import Template"]).font = { bold: true, size: 14 };
   ins.addRow(["Project", projectName]);
   ins.addRow(["Import type", spec.title]);
   ins.addRow(["Purpose", spec.purpose]);
   ins.addRow([]);
   ins.addRow(["Field", "Required", "Type", "Canonical key"]).font = { bold: true };
   for (const f of spec.fields) ins.addRow([f.header, f.required ? "Yes" : "No", f.type, f.key]);
-  const meta = wb.addWorksheet("_HomeBuild", { state: "hidden" });
-  meta.addRow(["homebuild_roundtrip_version", "1"]);
+  const meta = wb.addWorksheet("_916Flow", { state: "hidden" });
+  meta.addRow(["916flow_roundtrip_version", "1"]);
   meta.addRow(["import_type", type]);
   meta.addRow(["generated_at", new Date().toISOString()]);
   return Buffer.from(await wb.xlsx.writeBuffer());

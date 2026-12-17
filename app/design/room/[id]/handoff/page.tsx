@@ -26,7 +26,7 @@ export default async function RoomHandoffPage({ params }: { params: Promise<{ id
         <div className={c("heroCopy")}>
           <p className="eyebrow">{room.code ?? "—"} · ROOM HANDOFF</p>
           <h1>{room.name}</h1>
-          <p className="muted">{signedOff ? `Signed off ${signoff!.signedOffAt!.toLocaleString("en-US", { timeZone: "America/New_York", timeZoneName: "short" })}` : `${openBlockers.length} blocker(s) open. HomeBuild will not sign the room while any remain.`}</p>
+          <p className="muted">{signedOff ? `Signed off ${signoff!.signedOffAt!.toLocaleString("en-US", { timeZone: "America/New_York", timeZoneName: "short" })}` : `${openBlockers.length} blocker(s) open. 916Flow will not sign the room while any remain.`}</p>
         </div>
         <div className={c("heroStats")}>
           <Link className="small-button" href={`/design/room/${room.id}`}>Open room</Link>

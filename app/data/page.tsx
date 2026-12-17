@@ -33,7 +33,7 @@ export default async function DataBridgePage({ searchParams }: { searchParams: P
         <div>
           <p className="eyebrow">DATA BRIDGE</p>
           <h1>Import, export &amp; spreadsheet bridge</h1>
-          <p className="muted">Bring contractor and owner spreadsheets into this house. HomeBuild remains the system of record.</p>
+          <p className="muted">Bring contractor and owner spreadsheets into this house. 916Flow remains the system of record.</p>
         </div>
         <div className={c("heroActions")}>
           <Link className="small-button" href="/documents">Documents</Link>
@@ -45,7 +45,7 @@ export default async function DataBridgePage({ searchParams }: { searchParams: P
         <article><strong>1 · Rooms first</strong><span>Load the room list so every other sheet can point at rooms by name or code.</span></article>
         <article><strong>2 · Load sheets</strong><span>Budget, estimate, finish schedule, procurement and schedule workbooks.</span></article>
         <article><strong>3 · Validate</strong><span>Bad values and duplicates are skipped and listed, never silently written.</span></article>
-        <article><strong>4 · Round trip</strong><span>Exports carry HomeBuild IDs so re-importing updates the same records.</span></article>
+        <article><strong>4 · Round trip</strong><span>Exports carry 916Flow IDs so re-importing updates the same records.</span></article>
       </section>
 
       <section className={c("panel")} id="import">
@@ -99,7 +99,7 @@ export default async function DataBridgePage({ searchParams }: { searchParams: P
           <div>
             <p className="eyebrow">LIVE DATA EXPORT</p>
             <h2>Export current records</h2>
-            <p>Exports include HomeBuild IDs so a later re-import updates the intended record.</p>
+            <p>Exports include 916Flow IDs so a later re-import updates the intended record.</p>
           </div>
         </div>
         <form className={c("wizardGrid")}>

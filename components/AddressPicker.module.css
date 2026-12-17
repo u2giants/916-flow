@@ -1,0 +1,20 @@
+.wrap { display: grid; gap: 14px; }
+.search { position: relative; z-index: 2000; }
+.searchIcon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
+.input { padding-left: 42px !important; }
+.spinner { position: absolute; right: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; border: 2px solid var(--color-border-strong); border-top-color: var(--color-primary); animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.list { position: absolute; z-index: 2000; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 18px 40px -16px rgba(27,36,48,.35); }
+.option { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; cursor: pointer; color: var(--color-text-muted); }
+.option b { display: block; color: var(--color-text); font-weight: 600; font-size: 14px; }
+.option small { font-size: 12.5px; }
+.option svg { margin-top: 2px; flex: none; }
+.optionActive { background: var(--color-neutral-tint); color: var(--color-primary); }
+
+.mapBox { position: relative; z-index: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--color-border); }
+.map { height: 260px; width: 100%; background: #e9eef0; }
+.mapHint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 500; background: rgba(255,255,255,.95); padding: 7px 14px; border-radius: 999px; font-size: 13px; color: var(--color-text-muted); box-shadow: 0 4px 14px -6px rgba(0,0,0,.3); pointer-events: none; white-space: nowrap; }
+
+.pin { background: none; border: 0; }
+.pin span { display: block; width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--color-accent); border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.35); }

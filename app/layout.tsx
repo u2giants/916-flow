@@ -56,7 +56,7 @@ import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { getCurrentProject, listProjects } from "@/lib/project";
 
-export const metadata: Metadata = { title: "HomeBuild" };
+export const metadata: Metadata = { title: "916Flow" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [current, projects] = await Promise.all([getCurrentProject(), listProjects()]);

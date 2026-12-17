@@ -10,7 +10,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ type: s
   return new Response(new Uint8Array(buf), {
     headers: {
       "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "content-disposition": `attachment; filename="homebuild-${type}-template.xlsx"`,
+      "content-disposition": `attachment; filename="916flow-${type}-template.xlsx"`,
     },
   });
 }

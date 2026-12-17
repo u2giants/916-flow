@@ -33,7 +33,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
         <div className={c("sectionHead")}>
           <div>
             <h2>Location profile</h2>
-            <p>These fields define how this location behaves throughout the rest of HomeBuild.</p>
+            <p>These fields define how this location behaves throughout the rest of 916Flow.</p>
           </div>
           <span className="count-pill">{checks.filter((k) => k.ok).length} / {checks.length} checks</span>
         </div>
