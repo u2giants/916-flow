@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getDb, schema } from "@/lib/db/client";
 import { PROJECT_COOKIE } from "@/lib/project";
 import s from "./new-project.module.css";
+import { AddressPicker } from "@/components/AddressPicker";
 
 async function createProject(form: FormData) {
   "use server";
@@ -14,6 +15,7 @@ async function createProject(form: FormData) {
     name, shortName: v("shortName"), address: v("address"), city: v("city"), state: v("state"),
     phase: v("phase") ?? "Preconstruction", ownerName: v("ownerName"),
     startDate: v("startDate"), targetCompletion: v("targetCompletion"), totalBudget: v("totalBudget"),
+    settings: { zip: v("zip"), lat: Number(v("lat")) || null, lng: Number(v("lng")) || null },
   }).returning();
   (await cookies()).set(PROJECT_COOKIE, p.id, { path: "/", maxAge: 60 * 60 * 24 * 365 });
   redirect("/data");
@@ -38,7 +40,7 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   );
 }
 
-type Span = "span6" | "span4" | "span3" | "span2";
+type Span = "span6" | "span4" | "span3" | "span2" | "span1";
 
 function Field({ name, label, hint, type = "text", required, placeholder, span = "span6", big, money }: {
   name: string; label: string; hint?: string; type?: string; required?: boolean; placeholder?: string;
@@ -109,9 +111,13 @@ export default function NewProjectPage() {
         </Card>
 
         <Card icon="pin" title="Location" sub="Where the house is being built.">
-          <Field name="address" label="Street address" placeholder="123 Main Street" />
-          <Field name="city" label="City" span="span4" />
+          <div className={`${s.field} ${s.span6}`}>
+            <label htmlFor="address" className={s.label}>Street address</label>
+            <AddressPicker inputClassName={s.input} />
+          </div>
+          <Field name="city" label="City" span="span3" />
           <Field name="state" label="State" placeholder="NY" span="span2" />
+          <Field name="zip" label="ZIP" span="span1" />
         </Card>
 
         <Card icon="calendar" title="Schedule & budget" sub="Rough numbers are fine. Refine them anytime.">

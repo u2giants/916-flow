@@ -23,8 +23,8 @@
 .cardSub { margin: 2px 0 0; font-size: 13px; color: var(--color-text-muted); }
 
 .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px 18px; }
-.span6 { grid-column: span 6; } .span4 { grid-column: span 4; } .span3 { grid-column: span 3; } .span2 { grid-column: span 2; }
-@media (max-width: 640px) { .span4, .span3, .span2 { grid-column: span 6; } }
+.span6 { grid-column: span 6; } .span4 { grid-column: span 4; } .span3 { grid-column: span 3; } .span2 { grid-column: span 2; } .span1 { grid-column: span 1; }
+@media (max-width: 640px) { .span4, .span3, .span2, .span1 { grid-column: span 6; } }
 
 .field { display: grid; gap: 7px; min-width: 0; }
 .label { font-size: 13px; font-weight: 600; color: var(--color-text); }

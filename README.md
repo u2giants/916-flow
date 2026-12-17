@@ -1,4 +1,4 @@
-# 916 Flow — HomeBuild
+# 916Flow
 
 A home-renovation control app: budget, design choices, finishes, procurement,
 schedule, field, payments and owner reporting for one or more houses.
@@ -13,7 +13,7 @@ project you create, then fill by uploading its spreadsheets.
 3. Download any template from Data Bridge to see the exact columns. Excel (.xlsx) and CSV both work.
    Examples with made-up data are in `samples/`.
 
-Re-importing an exported workbook updates the same records (the HomeBuild ID column).
+Re-importing an exported workbook updates the same records (the 916Flow ID column).
 Repeated rows without an ID are skipped, and bad values are listed in the import history.
 
 Switch between houses with the selector in the top bar.
@@ -31,7 +31,7 @@ With no settings, data is stored in an embedded database under `.data/` and uplo
 
 ## Hosting
 
-Live at https://homebuild.designflow.app (hetz server, Coolify project "916 Flow (HomeBuild)").
+Live at https://homebuild.designflow.app (hetz server, Coolify project "916Flow").
 Coolify builds this repo's Dockerfile on every push to `main` (GitHub webhook) and
 checks `/version.json`. The database is a Postgres container in the same Coolify project;
 the app applies `drizzle/` migrations on start. Uploads live on a persistent volume at `/data/uploads`.
@@ -40,7 +40,7 @@ Environment variables (set in Coolify):
 
 - `DATABASE_URL`: Postgres connection string.
 - `APP_PASSWORD`: locks the whole site behind a password prompt (stored in 1Password as
-  "HomeBuild site password - 916-flow on hetz Coolify (production)").
+  "916Flow site password - 916-flow on hetz Coolify (production)").
 - `UPLOAD_DIR`: where uploaded files are kept (`/data/uploads`).
 - Optional `BLOB_READ_WRITE_TOKEN`: store uploads in Vercel Blob instead.
 

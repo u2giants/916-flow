@@ -10,7 +10,7 @@ function page(next: string, error: boolean) {
   const safeNext = next.replace(/[&<>"']/g, "");
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sign in · HomeBuild</title>
+<title>Sign in · 916Flow</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#f4f4f2;display:grid;place-items:center;min-height:100vh;margin:0;color:#222}
 form{background:#fff;padding:2rem;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.08);width:min(320px,90vw);display:grid;gap:.75rem}
@@ -20,10 +20,10 @@ button{font:inherit;padding:.6rem;border:0;border-radius:6px;background:#222;col
 .err{color:#b00020;font-size:.85rem;margin:0}
 </style></head><body>
 <form method="post" action="/login" autocomplete="on">
-<h1>HomeBuild</h1>
+<h1>916Flow</h1>
 ${error ? '<p class="err" role="alert">Wrong password. Try again.</p>' : ""}
 <input type="hidden" name="next" value="${safeNext}">
-<label>User name<input type="text" name="username" id="username" autocomplete="username" value="homebuild"></label>
+<label>User name<input type="text" name="username" id="username" autocomplete="username" value="916flow"></label>
 <label>Password<input type="password" name="password" id="password" autocomplete="current-password" required autofocus></label>
 <button type="submit">Sign in</button>
 </form></body></html>`;

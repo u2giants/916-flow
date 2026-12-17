@@ -11,7 +11,7 @@ export const TEMPLATES: Record<ImportType, { title: string; purpose: string; fie
     title: "Rooms & Areas",
     purpose: "Every room, floor area and exterior zone of the house. Load this first.",
     fields: [
-      { header: "HomeBuild ID", key: "homebuild_id", type: "text" },
+      { header: "916Flow ID", key: "homebuild_id", type: "text" },
       { header: "Room Code", key: "code", type: "text" },
       { header: "Room Name", key: "name", type: "text", required: true },
       { header: "Level", key: "level", type: "text" },
@@ -26,7 +26,7 @@ export const TEMPLATES: Record<ImportType, { title: string; purpose: string; fie
     title: "Vendors",
     purpose: "Contractors, suppliers and consultants.",
     fields: [
-      { header: "HomeBuild ID", key: "homebuild_id", type: "text" },
+      { header: "916Flow ID", key: "homebuild_id", type: "text" },
       { header: "Vendor Name", key: "name", type: "text", required: true },
       { header: "Trade", key: "trade", type: "text" },
       { header: "Vendor Type", key: "vendor_type", type: "text" },
@@ -43,7 +43,7 @@ export const TEMPLATES: Record<ImportType, { title: string; purpose: string; fie
     title: "Owner Budget",
     purpose: "Budget lines imported into the current owner budget.",
     fields: [
-      { header: "HomeBuild ID", key: "homebuild_id", type: "text" },
+      { header: "916Flow ID", key: "homebuild_id", type: "text" },
       { header: "Line #", key: "line_no", type: "integer" },
       { header: "Description", key: "description", type: "text", required: true },
       { header: "Budget Bucket", key: "budget_bucket", type: "text" },
@@ -66,7 +66,7 @@ export const TEMPLATES: Record<ImportType, { title: string; purpose: string; fie
     title: "GC Estimate",
     purpose: "Contractor estimate lines imported into an estimate revision.",
     fields: [
-      { header: "HomeBuild ID", key: "homebuild_id", type: "text" },
+      { header: "916Flow ID", key: "homebuild_id", type: "text" },
       { header: "Line #", key: "line_no", type: "integer" },
       { header: "Item Name", key: "item_name", type: "text" },
       { header: "Description", key: "description", type: "text", required: true },
@@ -84,7 +84,7 @@ export const TEMPLATES: Record<ImportType, { title: string; purpose: string; fie
     title: "Finish Schedule",
     purpose: "Room-level selections, specifications and finish pricing.",
     fields: [
-      { header: "HomeBuild ID", key: "homebuild_id", type: "text" },
+      { header: "916Flow ID", key: "homebuild_id", type: "text" },
       { header: "Room / Area", key: "room", type: "room", required: true },
       { header: "Item Code", key: "item_code", type: "text" },
       { header: "Item Name", key: "item_name", type: "text" },
@@ -118,7 +118,7 @@ export const TEMPLATES: Record<ImportType, { title: string; purpose: string; fie
     title: "Procurement",
     purpose: "Order, delivery and logistics control records.",
     fields: [
-      { header: "HomeBuild ID", key: "homebuild_id", type: "text" },
+      { header: "916Flow ID", key: "homebuild_id", type: "text" },
       { header: "Item Name", key: "item_name", type: "text", required: true },
       { header: "Room / Area", key: "room", type: "room" },
       { header: "Vendor", key: "vendor", type: "vendor" },
@@ -146,7 +146,7 @@ export const TEMPLATES: Record<ImportType, { title: string; purpose: string; fie
     title: "Schedule",
     purpose: "Contractor schedule activities, milestones, dates and progress.",
     fields: [
-      { header: "HomeBuild ID", key: "homebuild_id", type: "text" },
+      { header: "916Flow ID", key: "homebuild_id", type: "text" },
       { header: "Task Code", key: "task_code", type: "text" },
       { header: "Task Name", key: "name", type: "text", required: true },
       { header: "Task Type", key: "task_type", type: "text" },
@@ -173,10 +173,10 @@ export const TEMPLATES: Record<ImportType, { title: string; purpose: string; fie
 export const IMPORT_ORDER: ImportType[] = ["rooms", "vendors", "budget", "gc_estimate", "finish_schedule", "procurement", "schedule"];
 
 export const RULES = [
-  "Do not change the HomeBuild ID column when re-importing an exported workbook. Leave it blank for a new record.",
+  "Do not change the 916Flow ID column when re-importing an exported workbook. Leave it blank for a new record.",
   "Room / Area may be a room name or room code. Unknown rooms are created automatically.",
   "Cost Code may be a code or a cost-code name. Unknown codes are created automatically.",
   "Blank optional cells stay blank. Required columns are marked Yes below.",
-  "Rows that repeat an existing record without a HomeBuild ID are skipped, never silently overwritten.",
+  "Rows that repeat an existing record without a 916Flow ID are skipped, never silently overwritten.",
   "CSV files with the same column headers are accepted too.",
 ];
