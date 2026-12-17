@@ -44,7 +44,7 @@ export function AppShell({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const brand = (
-    <div className="sidebar-brand"><span>HB</span><strong>HomeBuild</strong></div>
+    <div className="sidebar-brand"><span>916</span><strong>916Flow</strong></div>
   );
   return (
     <div className="app-shell">
