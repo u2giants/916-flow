@@ -31,7 +31,7 @@ With no settings, data is stored in an embedded database under `.data/` and uplo
 
 ## Hosting
 
-Live at https://homebuild.designflow.app (hetz server, Coolify project "916Flow").
+Live at https://916flow.alberthazan.com (hetz server, Coolify project "916Flow").
 Coolify builds this repo's Dockerfile on every push to `main` (GitHub webhook) and
 checks `/version.json`. The database is a Postgres container in the same Coolify project;
 the app applies `drizzle/` migrations on start. Uploads live on a persistent volume at `/data/uploads`.
