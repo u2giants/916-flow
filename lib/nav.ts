@@ -16,7 +16,7 @@ export const NAV: NavGroup[] = [
     { href: "/design/library", label: "Design Library" }, { href: "/finishes", label: "Finish Matrix" },
     { href: "/design/review", label: "Review & Sign Off" }, { href: "/design/workflow", label: "Project & Client" } ] },
   { label: "Money", links: [
-    { href: "/budget", label: "Budget" }, { href: "/bookkeeping", label: "Bookkeeping" },
+    { href: "/costs", label: "Project Costs" }, { href: "/budget", label: "Budget" }, { href: "/bookkeeping", label: "Bookkeeping" },
     { href: "/payments", label: "Vendor Payments" }, { href: "/billing", label: "Contracts & Client Billing" },
     { href: "/changes", label: "Change Orders" }, { href: "/cost-catalog", label: "Cost Catalog" },
     { href: "/assemblies", label: "Assemblies & Templates" } ] },
