@@ -36,6 +36,18 @@ async function moveInvoice(form: FormData) {
   revalidatePath("/costs");
 }
 
+/** Moves one contract to another sub-category. Its invoices and payments stay where they are. */
+async function moveContract(form: FormData) {
+  "use server";
+  const project = await requireProject();
+  const db = await getDb();
+  const id = String(form.get("commitmentId"));
+  const lineId = String(form.get("budgetLineId"));
+  await db.update(schema.commitments).set({ budgetLineId: lineId })
+    .where(and(eq(schema.commitments.id, id), eq(schema.commitments.projectId, project.id)));
+  revalidatePath("/costs");
+}
+
 /** Renames a sub-category or moves it to another category / cost class. */
 async function editLine(form: FormData) {
   "use server";
@@ -64,6 +76,8 @@ async function addLine(form: FormData) {
 }
 
 const sum = <T,>(xs: T[], f: (x: T) => number) => xs.reduce((s, x) => s + f(x), 0);
+const contractAmount = (c: { originalAmount: string | null; approvedChangeAmount: string | null }) =>
+  num(c.originalAmount) + num(c.approvedChangeAmount);
 const d = (v: string | null) => v ?? "—";
 
 export default async function CostsPage({ searchParams }: { searchParams: Promise<{ msg?: string }> }) {
@@ -78,9 +92,9 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
 
   const lineStats = (lineId: string) => {
     const li = invs.filter((i) => i.budgetLineId === lineId);
-    const contract = sum(base.commitments.filter((c) => c.budgetLineId === lineId && c.status !== "Cancelled"),
-      (c) => num(c.originalAmount) + num(c.approvedChangeAmount));
-    return { invoices: li, contract, billed: sum(li, (i) => i.due), paid: sum(li, (i) => i.paid) };
+    const contracts = base.commitments.filter((c) => c.budgetLineId === lineId && c.status !== "Cancelled");
+    const contract = sum(contracts, contractAmount);
+    return { invoices: li, contracts, contract, billed: sum(li, (i) => i.due), paid: sum(li, (i) => i.paid) };
   };
   type Stats = { contract: number; billed: number; paid: number };
   const add = (xs: Stats[]): Stats => ({ contract: sum(xs, (x) => x.contract), billed: sum(xs, (x) => x.billed), paid: sum(xs, (x) => x.paid) });
@@ -134,6 +148,21 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
                   <tr key={cat.name} className={css.cat}><td>{cat.name}</td><Money s={cat} /></tr>,
                   ...cat.subs.map((s) => [
                     <tr key={s.line.id} className={css.sub}><td>{s.line.description}</td><Money s={s} /></tr>,
+                    ...s.contracts.map((c) => (
+                      <tr key={c.id} className={css.inv}>
+                        <td>
+                          <div><strong>{vendorName(c.vendorId)}</strong> · Contract {d(c.reference)} · {d(c.commitmentDate)}{c.description && c.description !== c.reference ? ` · ${c.description}` : ""}</div>
+                          <form action={moveContract} className={css.move}>
+                            <input type="hidden" name="commitmentId" value={c.id} />
+                            <select name="budgetLineId" defaultValue={c.budgetLineId ?? ""} aria-label="Move contract to sub-category">
+                              {sortedLines.map((l) => <option key={l.id} value={l.id}>{lineLabel(l)}</option>)}
+                            </select>
+                            <button type="submit">Move</button>
+                          </form>
+                        </td>
+                        <td className={css.num}>{fmt2(contractAmount(c))}</td><td className={css.num}></td><td className={css.num}></td><td className={css.num}></td>
+                      </tr>
+                    )),
                     ...s.invoices.map((i) => {
                       const pays = base.pays.filter((p) => p.invoiceId === i.id && p.status !== "Void");
                       const receiptOnly = i.invoiceType === "Owner Direct";
@@ -177,7 +206,7 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
 
       <section className={css.section}>
         <h2>Fix categories</h2>
-        <p className="muted">Rename a sub-category or move it to another category or to hard costs. To move one invoice, use the box under it above.</p>
+        <p className="muted">Rename a sub-category or move it to another category or to hard costs. To move one contract or invoice, use the box under it above.</p>
         <table className={css.table}>
           <tbody>
             {sortedLines.map((l) => (

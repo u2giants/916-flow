@@ -27,7 +27,8 @@ Cost Class, Category, Sub-category, Vendor, Reference, Date, Amount, Pays Invoic
 - Importing the same row again skips it; it does not change or move the existing record.
 - A payment with no matching invoice creates a receipt-only invoice for the same amount.
 - A refund is a Payment with a negative Amount and no "Pays Invoice #". Totals are after refunds.
-- Invoices can be moved between sub-categories on the page. Contracts cannot yet.
+- Invoices and contracts can be moved between sub-categories on the page. An invoice takes its payments with it; a contract moves alone.
+- A wrong payment date is corrected on the invoice's own page (Money → Payments).
 
 This repository is public: never commit cost sheets, invoices, statements or real amounts.
 

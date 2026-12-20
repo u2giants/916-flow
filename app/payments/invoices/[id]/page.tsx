@@ -262,7 +262,8 @@ export default async function InvoicePage({ params, searchParams }: {
                         <select name="status" defaultValue={p.status}>
                           {PAYMENT_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                         </select>
-                        <input name="cleared_date" type="date" />
+                        <input name="payment_date" type="date" defaultValue={p.paymentDate ?? ""} aria-label="Payment date" title="Payment date" />
+                        <input name="cleared_date" type="date" defaultValue={p.clearedDate ?? ""} aria-label="Cleared date" title="Cleared date" />
                         <button className={c("linkButton")} type="submit">Save</button>
                       </form>
                     </td>
