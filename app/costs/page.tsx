@@ -117,7 +117,7 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
       <Notice msg={sp.msg} />
 
       <section className="metric-grid">
-        <article className="metric-card"><span>Paid so far</span><strong>{fmt2(all.paid)}</strong><small>Hard {fmt2(tree[0].paid)} · Soft {fmt2(tree[1].paid)}</small></article>
+        <article className="metric-card"><span>Paid so far</span><strong>{fmt2(all.paid)}</strong><small>Hard {fmt2(tree[0].paid)} · Soft {fmt2(tree[1].paid)} · after refunds</small></article>
         <article className="metric-card"><span>Billed</span><strong>{fmt2(all.billed)}</strong><small>{invs.length} invoices and receipts</small></article>
         <article className="metric-card"><span>Billed, not paid</span><strong>{fmt2(all.billed - all.paid)}</strong><small>{unpaid.length} open invoices</small></article>
         <article className="metric-card"><span>Signed contracts</span><strong>{fmt2(all.contract)}</strong><small>Total fees agreed</small></article>
@@ -137,15 +137,16 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
                     ...s.invoices.map((i) => {
                       const pays = base.pays.filter((p) => p.invoiceId === i.id && p.status !== "Void");
                       const receiptOnly = i.invoiceType === "Owner Direct";
+                      const refund = i.due < 0;
                       return (
                         <tr key={i.id} className={css.inv}>
                           <td>
-                            <div><strong>{i.vendor ?? "—"}</strong> · {receiptOnly ? "Receipt" : `Invoice ${d(i.invoiceNumber)}`} · {d(i.invoiceDate)}{i.description ? ` · ${i.description}` : ""}</div>
+                            <div><strong>{i.vendor ?? "—"}</strong> · {refund ? "Refund" : receiptOnly ? "Receipt" : `Invoice ${d(i.invoiceNumber)}`} · {d(i.invoiceDate)}{i.description ? ` · ${i.description}` : ""}</div>
                             <div className={css.pays}>
                               {pays.length === 0 ? <span className={css.warn}>No payment found</span> : pays.map((p) => (
-                                <span key={p.id}>Paid {fmt2(num(p.amount))} on {d(p.paymentDate)}{p.paymentMethod ? ` by ${p.paymentMethod}` : ""}</span>
+                                <span key={p.id}>{num(p.amount) < 0 ? "Refunded" : "Paid"} {fmt2(Math.abs(num(p.amount)))} on {d(p.paymentDate)}{p.paymentMethod ? ` by ${p.paymentMethod}` : ""}</span>
                               ))}
-                              {receiptOnly && <span className={css.note}>No invoice on file</span>}
+                              {receiptOnly && !refund && <span className={css.note}>No invoice on file</span>}
                             </div>
                             <form action={moveInvoice} className={css.move}>
                               <input type="hidden" name="invoiceId" value={i.id} />
