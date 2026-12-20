@@ -30,6 +30,8 @@ Cost Class, Category, Sub-category, Vendor, Reference, Date, Amount, Pays Invoic
 - Invoices and contracts can be moved between sub-categories on the page. An invoice takes its payments with it; a contract moves alone.
 - A wrong payment date is corrected on the invoice's own page (Money → Payments).
 
+What ACD&E's contract includes, and how to check their invoices: [docs/acde-contract.md](docs/acde-contract.md).
+
 This repository is public: never commit cost sheets, invoices, statements or real amounts.
 
 ## Run locally
