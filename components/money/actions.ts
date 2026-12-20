@@ -328,12 +328,14 @@ export async function setPaymentStatus(form: FormData) {
   if (!paymentId) return;
   const status = formText(form.get("status")) ?? "Issued";
   const [pay] = await db.select().from(schema.invoicePayments).where(eq(schema.invoicePayments.id, paymentId)).limit(1);
+  const paymentDate = formDate(form.get("payment_date")) ?? pay.paymentDate;
   await db.update(schema.invoicePayments).set({
     status,
+    paymentDate,
     clearedDate: status === "Cleared" ? (formDate(form.get("cleared_date")) ?? today()) : null,
   }).where(eq(schema.invoicePayments.id, paymentId));
   await syncInvoiceStatus(project.id, pay.invoiceId);
-  await audit(project.id, `payment.${status.toLowerCase()}`, "invoice_payment", paymentId);
+  await audit(project.id, `payment.${status.toLowerCase()}`, "invoice_payment", paymentId, { paymentDate, previousPaymentDate: pay.paymentDate });
   refresh();
 }
 
