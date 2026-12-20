@@ -9,6 +9,7 @@ import { getDb, schema } from "@/lib/db/client";
  *
  * Columns: Record Type (Contract | Invoice | Payment), Cost Class, Category, Sub-category,
  * Vendor, Reference, Date, Amount, Pays Invoice #, Method, Description, Source File, Notes.
+ * A refund is a Payment with a negative Amount and no "Pays Invoice #".
  * A payment whose "Pays Invoice #" is blank or unknown gets a receipt-only invoice of the same amount.
  */
 type Row = Record<string, unknown>;
@@ -112,7 +113,7 @@ export async function runCostImport(projectId: string, fileName: string, rows: R
           [inv] = await db.insert(s.invoices).values({ projectId, invoiceNumber: receiptRef, invoiceType: "Owner Direct", vendorId, budgetLineId,
             invoiceDate: date, receivedDate: date, description: desc ?? "Payment with no invoice on file", status: "Approved",
             approvalStatus: "Approved", lienWaiverStatus: "Not Required", amount: String(amt),
-            notes: ["Receipt only: no invoice on file", notes].filter(Boolean).join(" · ") }).returning();
+            notes: [amt < 0 ? "Refund received" : "Receipt only: no invoice on file", notes].filter(Boolean).join(" · ") }).returning();
         }
       }
       const [dup] = await db.select().from(s.invoicePayments).where(and(eq(s.invoicePayments.invoiceId, inv.id),
