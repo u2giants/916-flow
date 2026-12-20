@@ -18,6 +18,19 @@ Repeated rows without an ID are skipped, and bad values are listed in the import
 
 Switch between houses with the selector in the top bar.
 
+## Project costs
+
+**Money → Project Costs** (`/costs`) shows Hard and Soft costs by category and sub-category: contract, billed, paid, open.
+Its spreadsheet import (`lib/import/costs.ts`) takes one row per record, with these columns: Record Type (Contract, Invoice or Payment),
+Cost Class, Category, Sub-category, Vendor, Reference, Date, Amount, Pays Invoice #, Method, Description, Source File, Notes.
+
+- Importing the same row again skips it; it does not change or move the existing record.
+- A payment with no matching invoice creates a receipt-only invoice for the same amount.
+- A refund is a Payment with a negative Amount and no "Pays Invoice #". Totals are after refunds.
+- Invoices can be moved between sub-categories on the page. Contracts cannot yet.
+
+This repository is public: never commit cost sheets, invoices, statements or real amounts.
+
 ## Run locally
 
 ```
