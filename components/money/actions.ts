@@ -6,7 +6,7 @@ import { and, eq } from "drizzle-orm";
 import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
 import { getDb, schema } from "@/lib/db/client";
 import { requireProject } from "@/lib/project";
-import { calcInvoices, loadBase } from "@/lib/queries/money";
+import { calcInvoices, loadBase, syncInvoiceStatus } from "@/lib/queries/money";
 import {
   formBool, formDate, formNumber, formText, formUuid, num,
 } from "./options";
@@ -276,20 +276,6 @@ export async function setLienWaiverStatus(form: FormData) {
 }
 
 // ---------------------------------------------------------------- payments
-
-/** Keeps an invoice's status in step with its approval and payments. */
-async function syncInvoiceStatus(projectId: string, invoiceId: string) {
-  const db = await getDb();
-  const base = await loadBase(projectId);
-  const calc = calcInvoices(base).find((c) => c.id === invoiceId);
-  const [inv] = await db.select().from(schema.invoices).where(eq(schema.invoices.id, invoiceId)).limit(1);
-  if (!calc || inv.status === "Void") return;
-  let status: string;
-  if (calc.due > 0 && calc.open <= 0.005 && calc.paid > 0) status = "Paid";
-  else if (calc.paid > 0) status = "Partially Paid";
-  else status = inv.approvalStatus === "Approved" ? "Approved" : "Received";
-  if (status !== inv.status) await db.update(schema.invoices).set({ status }).where(eq(schema.invoices.id, invoiceId));
-}
 
 export async function recordInvoicePayment(form: FormData) {
   const project = await requireProject();

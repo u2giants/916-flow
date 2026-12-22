@@ -30,6 +30,8 @@ Cost Class, Category, Sub-category, Vendor, Reference, Date, Amount, Pays Invoic
 - Invoices and contracts can be moved between sub-categories on the page. An invoice takes its payments with it; a contract moves alone.
 - A wrong payment date is corrected on the invoice's own page (Money → Payments).
 
+Adding or correcting invoices and payments from a script, without the website: [docs/costs-api.md](docs/costs-api.md).
+
 What ACD&E's contract includes, and how to check their invoices: [docs/acde-contract.md](docs/acde-contract.md).
 
 This repository is public: never commit cost sheets, invoices, statements or real amounts.
@@ -56,7 +58,7 @@ Environment variables (set in Coolify):
 
 - `DATABASE_URL`: Postgres connection string.
 - `APP_PASSWORD`: locks the whole site behind a password prompt (stored in 1Password as
-  "916Flow site password - 916-flow on hetz Coolify (production)").
+  "916Flow site login - 916flow.alberthazan.com").
 - `UPLOAD_DIR`: where uploaded files are kept (`/data/uploads`).
 - Optional `BLOB_READ_WRITE_TOKEN`: store uploads in Vercel Blob instead.
 

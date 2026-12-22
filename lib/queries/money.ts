@@ -1,6 +1,6 @@
 import "server-only";
 import { desc, eq } from "drizzle-orm";
-import { getDb, schema } from "@/lib/db/client";
+import { getDb, schema, type DB } from "@/lib/db/client";
 import { num } from "@/components/money/options";
 
 /**
@@ -15,8 +15,9 @@ import { num } from "@/components/money/options";
 
 export type Base = Awaited<ReturnType<typeof loadBase>>;
 
-export async function loadBase(projectId: string) {
-  const db = await getDb();
+/** Pass a transaction to read what it has written so far. */
+export async function loadBase(projectId: string, conn?: DB) {
+  const db = conn ?? await getDb();
   const [rooms, codes, vendors, lines, commitments, invs, invLines, pays, cos, billings, catItems, observations, assemblyList, assemblyParts, templates, templateLines] = await Promise.all([
     db.select().from(schema.rooms).where(eq(schema.rooms.projectId, projectId)).orderBy(schema.rooms.sortOrder),
     db.select().from(schema.costCodes).where(eq(schema.costCodes.projectId, projectId)).orderBy(schema.costCodes.code),
@@ -105,6 +106,20 @@ export function calcInvoices(base: Base): InvoiceCalc[] {
       isApproved: inv.approvalStatus === "Approved" && inv.status !== "Void",
     };
   });
+}
+
+/** Keeps an invoice's status in step with its approval and payments. */
+export async function syncInvoiceStatus(projectId: string, invoiceId: string, conn?: DB) {
+  const db = conn ?? await getDb();
+  const base = await loadBase(projectId, db);
+  const calc = calcInvoices(base).find((c) => c.id === invoiceId);
+  const [inv] = await db.select().from(schema.invoices).where(eq(schema.invoices.id, invoiceId)).limit(1);
+  if (!calc || inv.status === "Void") return;
+  let status: string;
+  if (calc.due > 0 && calc.open <= 0.005 && calc.paid > 0) status = "Paid";
+  else if (calc.paid > 0) status = "Partially Paid";
+  else status = inv.approvalStatus === "Approved" ? "Approved" : "Received";
+  if (status !== inv.status) await db.update(schema.invoices).set({ status }).where(eq(schema.invoices.id, invoiceId));
 }
 
 /** Splits each invoice's current due and payments across budget lines. */
