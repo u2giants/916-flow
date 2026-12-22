@@ -1,3 +1,7 @@
+## Recording invoices and payments
+
+Use `scripts/costs.mjs`, never a browser. Read [docs/costs-api.md](docs/costs-api.md) first.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
